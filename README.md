@@ -8,9 +8,10 @@ First interaction with MS SQL Server.
 1. Clone this repository by running `git clone https://github.com/khianvictorycalderon/asp-net-db-integration.git`
 2. Create an `.env` file that contains:
     ```env
-    CORS_ALLOWED_ORIGINS=<your-frontend-origins-here>
+    CORS_ALLOWED_ORIGINS=origin-1,origin-2,origin-3
+    CONNECTION_STRING=Server=localhost;Database=YourDatabaseName;User Id=sa;Password=YourStrongPassword;TrustServerCertificate=True;
     ```
-    *NOTE: Comma separated, and no trailing slash*
+    *NOTE: Change the credentials depending on your project*
 3. Go to your SQL Server and run this query (Create your own database first):
     ```sql
     CREATE TABLE users (
