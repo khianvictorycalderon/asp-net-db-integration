@@ -1,4 +1,5 @@
 using asp_net_db_integration.Extensions;
+using Microsoft.EntityFrameworkCore;
 using asp_net_db_integration.Data;
 
 var builder = WebApplication.CreateBuilder(args);
