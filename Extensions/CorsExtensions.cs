@@ -4,20 +4,19 @@ public static class CorsExtension
 {
     public const string PolicyName = "ApiCors";
 
-    public static IServiceCollection AddApiCors(this IServiceCollection services)
+    public static IServiceCollection AddApiCors(this IServiceCollection services, IConfiguration configuration)
     {
-        var origins = Environment.GetEnvironmentVariable("CORS_ALLOWED_ORIGINS")
-            ?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            ?? throw new InvalidOperationException("CORS_ALLOWED_ORIGINS is not configured or empty.");
+        var origins = configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
 
         services.AddCors(options =>
         {
             options.AddPolicy(PolicyName, policy =>
             {
-                policy
-                    .WithOrigins(origins)
-                    .WithMethods("GET", "POST", "PUT", "DELETE", "PATCH")
-                    .AllowAnyHeader();
+                policy.WithOrigins(origins)
+                      .WithMethods("GET", "POST", "PUT", "DELETE", "PATCH")
+                      .AllowAnyHeader();
             });
         });
 

@@ -6,12 +6,7 @@ First interaction with MS SQL Server.
 
 ## Setup
 1. Clone this repository by running `git clone https://github.com/khianvictorycalderon/asp-net-db-integration.git`
-2. Create an `.env` file that contains:
-    ```env
-    CORS_ALLOWED_ORIGINS=origin-1,origin-2,origin-3
-    DB_CONNECTION_STRING=Server=localhost;Database=YourDatabaseName;User Id=sa;Password=YourStrongPassword;TrustServerCertificate=True;
-    ```
-    *NOTE: Change the credentials depending on your project*
+2. Update the `appsettings.Development.json` depending on your local database.
 3. Go to your SQL Server and run this query (Create your own database first):
     ```sql
     CREATE TABLE users (
@@ -28,6 +23,7 @@ First interaction with MS SQL Server.
 
 ## Prerequisites:
 - DotNet
+- SQL Server
 
 ---
 
@@ -37,6 +33,5 @@ You don’t need to install anything manually, as all dependencies are already m
 This section is provided for reference only, to give you insight into how the project was set up.
 
 ## Dependencies:
-- `dotnet add package DotNetEnv`
 - `dotnet add package Microsoft.EntityFrameworkCore.SqlServer`
 - `dotnet add package Microsoft.EntityFrameworkCore.Tools`
