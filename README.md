@@ -8,11 +8,20 @@ First interaction with MS SQL Server.
 1. Clone this repository by running `git clone https://github.com/khianvictorycalderon/asp-net-db-integration.git`
 2. Create an `.env` file that contains:
     ```env
-    ALLOWED_ORIGINS=<your-frontend-origins-here>
+    CORS_ALLOWED_ORIGINS=<your-frontend-origins-here>
     ```
     *NOTE: Comma separated, and no trailing slash*
-3. Run `dotnet clean` to clean unnecessary things.
-4. Run `dotnet run` to test API response.
+3. Go to your SQL Server and run this query (Create your own database first):
+    ```sql
+    CREATE TABLE users (
+        id INT IDENTITY(1,1) PRIMARY KEY,
+        first_name VARCHAR(200) NOT NULL,
+        last_name VARCHAR(200) NOT NULL,
+        age INT
+    );
+    ```
+4. Run `dotnet clean` to clean unnecessary things.
+5. Run `dotnet run` to test API response.
 
 ---
 

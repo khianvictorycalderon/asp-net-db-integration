@@ -6,9 +6,9 @@ public static class CorsExtension
 
     public static IServiceCollection AddApiCors(this IServiceCollection services)
     {
-        var origins = Environment.GetEnvironmentVariable("ALLOWED_HOSTS")
+        var origins = Environment.GetEnvironmentVariable("CORS_ALLOWED_ORIGINS")
             ?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            ?? throw new InvalidOperationException("ALLOWED_HOSTS is not configured or empty.");
+            ?? throw new InvalidOperationException("CORS_ALLOWED_ORIGINS is not configured or empty.");
 
         services.AddCors(options =>
         {
