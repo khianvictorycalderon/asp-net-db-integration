@@ -1,9 +1,9 @@
 using DotNetEnv;
 using asp_net_db_integration.Extensions;
 
-var builder = WebApplication.CreateBuilder(args);
-
 Env.Load();
+
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApiCors();
 builder.Services.AddControllers();
