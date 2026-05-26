@@ -2,7 +2,8 @@
 First interaction with MS SQL Server.
 
 ## Preview
-![Apixer Preview](preview.png)
+![SQL Server Management Studio Preview](sql_server_studio.png)
+![Apixer Preview](apixer.png)
 
 ## Setup
 1. Clone this repository by running `git clone https://github.com/khianvictorycalderon/asp-net-db-integration.git`
