@@ -7,17 +7,17 @@ First interaction with MS SQL Server.
 ## Setup
 1. Clone this repository by running `git clone https://github.com/khianvictorycalderon/asp-net-db-integration.git`
 2. Update the `appsettings.Development.json` depending on your local database.
-3. Go to your SQL Server and run this query (Create your own database first):
-    ```sql
-    CREATE TABLE users (
-        id INT IDENTITY(1,1) PRIMARY KEY,
-        first_name VARCHAR(200) NOT NULL,
-        last_name VARCHAR(200) NOT NULL,
-        age INT
-    );
+3. Run this if you haven't ran it before:
+    ```cmd
+    dotnet tool install --global dotnet-ef
     ```
-4. Run `dotnet clean` to clean unnecessary things.
-5. Run `dotnet run` to test API response.
+4. Run the following CMD comamnds:
+    ```
+    dotnet ef migrations add InitialCreate
+    dotnet ef database update
+    ```
+5. Run `dotnet clean` to clean unnecessary things.
+6. Run `dotnet run` to test API response.
 
 ---
 
