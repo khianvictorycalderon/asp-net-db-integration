@@ -28,3 +28,5 @@ This section is provided for reference only, to give you insight into how the pr
 
 ## Dependencies:
 - `dotnet add package DotNetEnv`
+- `dotnet add package Microsoft.EntityFrameworkCore.SqlServer`
+- `dotnet add package Microsoft.EntityFrameworkCore.Tools`
