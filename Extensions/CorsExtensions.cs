@@ -18,6 +18,9 @@ public static class CorsExtension
                 if (origins.Length > 0)
                 {
                     policy.WithOrigins(origins);
+                } else
+                {
+                    throw new InvalidOperationException("ALLOWED_HOSTS is empty!");
                 }
 
                 policy
